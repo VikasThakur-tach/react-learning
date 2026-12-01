@@ -1,15 +1,15 @@
 import React, {useState} from 'react'
-import {Link, useNavigate} from 'react-dom'
+import {Link, useNavigate} from 'react-router'
 import {login as authLogin} from '../store/authSlice'
 import {Button, Input, Logo} from "./index"
 import { useDispatch } from 'react-redux'
 import authService from "../appwrite/auth"
-import {useForm} from "react-hook-form"
+import {useForm} from 'react-hook-form'
 
 function Signup() {
   const navigate = useNavigate()
   const dispatch = useDispatch()
-  const {register, handelSubmit} = useForm()
+  const {register, handleSubmit } = useForm()
   const [error, setError] = useState("")
   const create = async(data) => {
     setError("")
@@ -35,14 +35,14 @@ function Signup() {
                               <Logo width="100%" />
                           </span>
               </div>
-              <h2 className="text-center text-2xl font-bold leading-tight">Sign in to your account</h2>
+              <h2 className="text-center text-2xl font-bold leading-tight">Sign up to create account</h2>
                       <p className="mt-2 text-center text-base text-black/60">
-                                  Don&apos;t have any account?&nbsp;
+                                  Already have an account?
                                   <Link
-                                      to="/signup"
+                                      to="/login"
                                       className="font-medium text-primary transition-all duration-200 hover:underline"
                                   >
-                                      Sign Up
+                                      Sign In
                                   </Link>
                       </p>
                       {error && <p className="text-red-600 mt-8 text-center">{error}</p>}
@@ -51,7 +51,7 @@ function Signup() {
                       <Input
                       label="Full Name: "
                       placeholder="Enter your Full Name"
-                      type="email"
+                      type="text"
                       {...register("name", {
                           required: true,
                           
@@ -80,7 +80,7 @@ function Signup() {
                       <Button
                       type="submit"
                       className="w-full"
-                      >Sign in</Button>
+                      >Create Account</Button>
                   </div>
               </form>
       </div>

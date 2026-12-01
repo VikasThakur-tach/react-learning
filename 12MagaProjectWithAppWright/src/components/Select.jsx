@@ -6,11 +6,11 @@ function Select({
     className = "",
     ...props
 }, ref) {
-    const id = useId
+    const id = useId()
   return (
     <div className='w-full'>
-        {label && <label htmlFor={id} className=''></label>}
-        <Select 
+        {label && <label htmlFor={id} className=''>{label}</label>}
+        <select 
         {...props}
         id={id}
         ref= {ref}
@@ -21,7 +21,7 @@ function Select({
                     {option}
                 </option>
             ))}
-        </Select>
+        </select>
     </div>
   )
 }

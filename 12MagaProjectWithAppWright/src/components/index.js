@@ -4,6 +4,9 @@ import Container from "./container/container"
 import Logo from "./Logo";
 import LogoutBtn from "./Header/LogoutBtn";
 import RTE from "./RTE";
+import Button from "./Button";
+import Input from "./input";
+import Select from "./Select";
 import Signup from "./Signup";
 import Login from "./Login";
 import PostForm from "./post-form/PostForm"
@@ -19,6 +22,9 @@ export {
     RTE,
     Signup,
     Login,
+    Button,
+    Input,
+    Select,
     PostForm,
     PostCard,
     AuthLayout

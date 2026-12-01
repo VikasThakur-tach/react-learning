@@ -13,7 +13,7 @@ export class Service{
         this.bucket = new Storage(this.client)
     }
 
-    async createPost({title, slug, content, featuredImage, status, userId}) {
+    async createPost({title, slug, content, featuredimage, status, userid}) {
         try {
            return await this.databases.createDocument(
             conf.appwriteDatabaseId,
@@ -21,9 +21,9 @@ export class Service{
             slug,{
                 title,
                 content,
-                featuredImage,
+                featuredimage,
                 status,
-                userId,
+                userid,
             }
 
            )
@@ -33,7 +33,7 @@ export class Service{
         }
     }
 
-    async updatePost(slug, {title, content, featuredImage, status}) {
+    async updatePost(slug, {title, content, featuredimage, status}) {
         try {
            return await this.databases.updateDocument(
                 conf.appwriteDatabaseId,
@@ -41,7 +41,7 @@ export class Service{
                 slug,{
                     title,
                     content,
-                    featuredImage,
+                    featuredimage,
                     status,
                     
                 }
@@ -134,7 +134,7 @@ export class Service{
     }
 
     getFilePreview(fileId){
-        return this.bucket.getFilePreview(
+        return this.bucket.getFileView(
             conf.appwriteBucketId,
             fileId
         )

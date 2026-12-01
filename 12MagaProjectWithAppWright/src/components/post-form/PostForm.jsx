@@ -2,7 +2,7 @@ import React , {useCallback} from 'react'
 import { useForm } from 'react-hook-form'
 import {Button, Input, Select, RTE} from '../index'
 import service from '../../appwrite/config'
-import {uaeNavigate} from 'react-dom'
+import {useNavigate} from 'react-router'
 import { useSelector } from 'react-redux'
 
 
@@ -16,18 +16,18 @@ function PostForm({post}) {
             status: post?.status || 'active',
         }
     })
-    const navigate = uaeNavigate()
-    const userData = useSelector(state => state.user.userData)
+    const navigate = useNavigate()
+    const userData = useSelector((state) => state.auth.userData)
     const submit = async (data) => {
         if(post){
-           const file = data.image[0]? service.upload(data.image[0]) : null
+           const file =  data.image[0]? await service.upload(data.image[0]) : null
 
            if(file){
-            service.deleteFile(post.featuredImage)
+            service.deleteFile(post.featuredimage)
            }
            const dbPost = await service.updatePost(post.$id, {
             ...data,
-            featuredImage: file? file.$id : undefined,})
+            featuredimage: file? file.$id : undefined,})
             if(dbPost){
                 navigate(`/post/${dbPost.$id}`)
             }
@@ -37,10 +37,10 @@ function PostForm({post}) {
 
             if(file){
                 const fileId = file.$id
-                data.featuredImage = fileId
+                data.featuredimage = fileId
                 const dbPost = await service.createPost({
                     ...data,
-                    userId: userData.$id,
+                    userid: userData.$id,
 
                 })
                 if(dbPost){
@@ -53,15 +53,16 @@ function PostForm({post}) {
         if(value && typeof value === 'string'){
             return value.trim()
             .toLowerCase()
-            .replace(/^[a-zA-Z\d\s]+/g, '-')
+            .replace(/[^a-zA-Z\d\s]+/g, '-')
             .replace(/\s/g, '-')
-        }return ''
+        }
+        return ''
     },[])
 
     React.useEffect(() => {
         const subscription = watch((value, {name}) => {
             if(name==='title'){
-                setValue('slug', slugTransform(value.title, {shouldValidate: true}))
+                setValue('slug', slugTransform(value.title), {shouldValidate: true})
             }
         })
 
@@ -101,7 +102,7 @@ function PostForm({post}) {
                 {post && (
                     <div className="w-full mb-4">
                         <img
-                            src={appwriteService.getFilePreview(post.featuredImage)}
+                            src={service.getFilePreview(post.featuredimage)}
                             alt={post.title}
                             className="rounded-lg"
                         />

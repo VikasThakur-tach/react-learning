@@ -1,10 +1,18 @@
+import React from 'react'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import { Provider } from 'react-redux'
 import store from './store/store.js'
-import { RouterProvider } from 'react-router'
+import { RouterProvider, createBrowserRouter } from 'react-router'
+import Home from './pages/Home.jsx'
+import { AuthLayout, Login } from './components/index.js'
+import AddPost from "./pages/AddPost.jsx"
+import Signup from "./pages/Signup.jsx"
+import  EditPost  from "./pages/EditPost.jsx"
+import Post from "./pages/Post.jsx"
+import AllPosts from "./pages/AllPost.jsx"
 
 const router = createBrowserRouter([
   {
@@ -35,7 +43,7 @@ const router = createBrowserRouter([
             path: "/all-posts",
             element: (
                 <AuthLayout authentication>
-                    {" "}
+                    
                     <AllPosts />
                 </AuthLayout>
             ),
@@ -44,7 +52,7 @@ const router = createBrowserRouter([
             path: "/add-post",
             element: (
                 <AuthLayout authentication>
-                    {" "}
+                
                     <AddPost />
                 </AuthLayout>
             ),

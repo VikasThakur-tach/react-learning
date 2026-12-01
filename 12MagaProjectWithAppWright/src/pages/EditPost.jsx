@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react'
 import service from '../appwrite/config'
 import { Container, PostCard, PostForm } from '../components'
-import {useNavigate, useParams} from 'react-dom'
+import {useNavigate, useParams} from 'react-router'
 
 function EditPost() {
     const [post, setPosts] = useState(null)

@@ -1,11 +1,11 @@
 import React from 'react'
 import { Container, Logo, LogoutBtn } from '../index'
-import {Link} from 'react-dom'
+import {Link} from 'react-router'
 import { useSelector } from 'react-redux'
-import {useNavigate} from 'react-dom'
+import {useNavigate} from 'react-router'
 
 function Header() {
-  const authSttus = useSelector((state) => state.auth.status)
+  const authStatus = useSelector((state) => state.auth.status)
   const navigate = useNavigate()
   const navItems = [
     {
